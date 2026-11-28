@@ -20,7 +20,6 @@ const RegisterPage = () => {
     
     // En una aplicación real, aquí llamarías a tu API para registrar al usuario.
     // Por ahora, solo simulamos el éxito y redirigimos al login.
-    console.log('Usuario registrado:', { name, email });
     alert('¡Registro exitoso! Ahora puedes iniciar sesión.');
     navigate('/login');
   };

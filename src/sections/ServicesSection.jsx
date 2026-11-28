@@ -1,27 +1,7 @@
 import React from 'react';
 import { Container, Row, Col, Card, Button } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-
-const services = [
-  {
-    icon: 'fas fa-user-friends',
-    title: 'Plan Diario',
-    description: 'Acceso ilimitado a todas las máquinas de musculación y cardio.',
-    price: 'Gs. 15.000/diario'
-  },
-  {
-    icon: 'fas fa-users',
-    title: 'Plan Semanal',
-    description: 'Acceso a todas las clases grupales, como Yoga, Spinning y Zumba.',
-    price: 'Gs. 45.000/semanal'
-  },
-  {
-    icon: 'fas fa-star',
-    title: 'Plan Mensual',
-    description: 'Todos los beneficios, más acceso a la piscina y entrenador personal una vez al mes.',
-    price: 'Gs. 120.000/mensual'
-  }
-];
+import { plans } from '../data/plans';
 
 const ServicesSection = () => {
   return (
@@ -29,7 +9,7 @@ const ServicesSection = () => {
       <Container>
         <h2 className="text-center mb-5">Nuestros Servicios</h2>
         <Row>
-          {services.map((service, index) => (
+          {plans.map((service, index) => (
             <Col md={4} key={index} className="mb-4">
               <Card className="h-100 text-center shadow">
                 <Card.Body>

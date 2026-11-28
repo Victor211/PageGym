@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Container, Card, Form, Button, Alert } from 'react-bootstrap';
+import { plans } from '../data/plans';
 
 const RegisterPlanPage = () => {
   const { planTitle } = useParams();
@@ -13,6 +14,12 @@ const RegisterPlanPage = () => {
     return <Navigate to="/login" />;
   }
 
+  // Solo se aceptan planes que existen. useParams ya entrega el valor decodificado.
+  const plan = plans.find((p) => p.title === planTitle);
+  if (!plan) {
+    return <Navigate to="/servicios" replace />;
+  }
+
   const handleFileChange = (e) => {
     setFile(e.target.files[0]);
   };
@@ -20,7 +27,6 @@ const RegisterPlanPage = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (file) {
-      console.log('Subiendo comprobante:', file.name);
       // Aquí iría la lógica para subir el archivo a un servidor
       setSuccess(true);
     } else {
@@ -33,7 +39,7 @@ const RegisterPlanPage = () => {
       <Container style={{ paddingTop: '80px', minHeight: 'calc(100vh - 120px)' }} className="d-flex justify-content-center align-items-center">
         <Alert variant="success" className="text-center">
           <h4>¡Inscripción Enviada!</h4>
-          <p>Hemos recibido tu comprobante de pago. Tu inscripción al <strong>{decodeURIComponent(planTitle)}</strong> será confirmada en breve.</p>
+          <p>Hemos recibido tu comprobante de pago. Tu inscripción al <strong>{plan.title}</strong> será confirmada en breve.</p>
           <hr />
           <Button as={Link} to="/dashboard" variant="success">Ir a Mi Perfil</Button>
         </Alert>
@@ -48,7 +54,7 @@ const RegisterPlanPage = () => {
         <Card.Body>
           <Card.Text>Hola, <strong>{user.name}</strong>.</Card.Text>
           <Card.Text>
-            Estás a punto de inscribirte en el <strong>{decodeURIComponent(planTitle)}</strong>.
+            Estás a punto de inscribirte en el <strong>{plan.title}</strong>.
           </Card.Text>
           <Card.Text className="text-muted">
             Para finalizar, por favor, sube una foto de tu comprobante de pago.

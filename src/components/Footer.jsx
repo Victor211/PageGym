@@ -37,7 +37,9 @@ const Footer = () => {
         </Row>
         <Row className="mt-3">
           <Col>
-            <p className="text-white-50">&copy; {new Date().getFullYear()} Creado por Avila Ingenieria</p>
+            <p className="text-white-50">&copy; {new Date().getFullYear()} Creado por{' '}
+              <a href="https://avnexpy.com/" target="_blank" rel="noopener noreferrer" className="text-white">Avnex</a>
+            </p>
           </Col>
         </Row>
       </Container>
